@@ -1,0 +1,24 @@
+name: Windows Portable ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows-zip:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: pepsicode-client/package-lock.json
+      - working-directory: pepsicode-client
+        run: |
+          npm ci
+          npm run release:zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pepsicode-windows-zip
+          path: pepsicode-client/release/*.zip

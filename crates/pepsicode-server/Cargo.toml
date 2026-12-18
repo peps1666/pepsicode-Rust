@@ -1,0 +1,27 @@
+[package]
+name = "pepsicode-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+futures-util.workspace = true
+pepsicode-config.workspace = true
+pepsicode-core.workspace = true
+pepsicode-execution.workspace = true
+pepsicode-llm.workspace = true
+pepsicode-protocol.workspace = true
+pepsicode-session.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: pepsicode-client/package-lock.json
+      - working-directory: pepsicode-client
+        run: |
+          npm ci
+          npm run release:zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            pepsicode-client/release/*.zip
+            pepsicode-client/release/SHA256SUMS.txt
+            target/release/pepsicode.exe

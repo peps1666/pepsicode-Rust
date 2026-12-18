@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@zengwenliang/mcp-server-sequential-thinking"],
+      "env": {},
+      "enabled": true,
+      "readOnlyTools": "*"
+    },
+    "openai-developer-docs": {
+      "url": "https://developers.openai.com/mcp",
+      "enabled": true,
+      "readOnlyTools": "*"
+    }
+  }
+}

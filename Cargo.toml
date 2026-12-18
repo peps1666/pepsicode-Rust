@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/pepsicode-protocol",
+    "crates/pepsicode-config",
+    "crates/pepsicode-execution",
+    "crates/pepsicode-session",
+    "crates/pepsicode-llm",
+    "crates/pepsicode-core",
+    "crates/pepsicode-server",
+    "crates/pepsicode-tui",
+    "crates/pepsicode-cli",
+]
+
+[workspace.package]
+version = "2.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+pepsicode-protocol = { path = "crates/pepsicode-protocol" }
+pepsicode-config = { path = "crates/pepsicode-config" }
+pepsicode-execution = { path = "crates/pepsicode-execution" }
+pepsicode-session = { path = "crates/pepsicode-session" }
+pepsicode-llm = { path = "crates/pepsicode-llm" }
+pepsicode-core = { path = "crates/pepsicode-core" }
+pepsicode-server = { path = "crates/pepsicode-server" }
+pepsicode-tui = { path = "crates/pepsicode-tui" }
+
+async-trait = "0.1"
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.28"
+futures-util = "0.3"
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+similar = "2.7"
+tempfile = "3.19"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["full"] }
+tokio-tungstenite = "0.26"
+uuid = { version = "1.16", features = ["v4"] }
+walkdir = "2.5"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+] }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

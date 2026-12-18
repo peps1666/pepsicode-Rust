@@ -1,0 +1,62 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Build & packaging outputs
+/build/
+/dist/
+
+# Node / Electron / QQ
+node_modules/
+pepsicode-client/dist/
+pepsicode-client/dist-electron/
+pepsicode-client/release/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+final_err.txt
+final_out.txt
+server_log.txt
+session-log.txt
+
+# External platform configs
+.claude/
+.codex/
+.codegraph/
+.zcode/
+
+# Local runtime & session artifacts
+.pepsi-code-memory/
+.pepsi-code-memory-local/
+.pepsi-code/plans/
+.pepsi-code/tool-results/
+.pepsi-code/executions/
+.pepsi-code/m2/
+.pepsi-code/hooks.local.json
+.pepsi-code/sessions/
+.pepsi-code/sessions_index.json
+.pepsi-code/memory/
+.pepsi-code/model-capabilities/
+.pepsi-code/permissions.json
+.pepsi-code/cache/
+.pepsi-code/context/
+.pepsi-code/contexts/
+.pepsi-code/dbg-out.txt
+
+# Local notes & reports
+docs/superpowers/
+docs/archive/
+reports/
+*修改清单*.md

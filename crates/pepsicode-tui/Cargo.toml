@@ -1,0 +1,23 @@
+[package]
+name = "pepsicode-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+crossterm.workspace = true
+pepsicode-config.workspace = true
+pepsicode-core.workspace = true
+pepsicode-execution.workspace = true
+pepsicode-llm.workspace = true
+pepsicode-protocol.workspace = true
+pepsicode-session.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+unicode-width = "0.2"
+
+[lints]
+workspace = true
