@@ -12,5 +12,5 @@
     "test": "node --test tests/*.test.js && node vendor/qq-bridge/test-md-to-plain.mjs",
     "test:e2e": "node --test tests/*.e2e.js"
   },
-  "dependencies": { "ws": "^8.18.3" }
+  "dependencies": { "ws": "^8.23.2" }
 }
